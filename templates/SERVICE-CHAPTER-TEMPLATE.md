@@ -1,46 +1,40 @@
-# [AWS Service Name]
+# Standard AWS Service Chapter Template
 
-## 1. Introduction
-What problem does this service solve? When should it and should it not be used?
+This is the mandatory documentation standard for every AWS service and major sub-service. The reference LWM-APIGateway demonstrates the desired beginner-friendly teaching style: plain definitions, analogies, examples, architecture, console walkthroughs, code, troubleshooting and interview preparation. Do not publish a short overview and label it complete.
 
-## 2. Real-world analogy
-Explain the service in plain language and state where the analogy stops being accurate.
+## Required sections for every service
 
-## 3. Architecture
-Add a Mermaid diagram and explain every component, trust boundary and data flow.
+1. Learning objectives and prerequisites.
+2. Simple definition and the problem the service solves.
+3. Real-world analogy, including where the analogy stops being accurate.
+4. Why the service exists; benefits, limitations and when not to use it.
+5. Core concepts and terminology with detailed examples and comparison tables.
+6. Architecture diagram (Mermaid), components, trust boundaries and data/request flow.
+7. How it works: lifecycle, control plane/data plane where relevant, availability, scaling and failure behavior.
+8. Service variants, tiers and selection criteria.
+9. Integrations with other AWS services and complete architecture patterns.
+10. AWS Console lab with numbered clicks, exact example values, validation and expected results.
+11. AWS CLI commands with flag explanations, placeholders, expected output shape and verification.
+12. SDK/application code example where relevant, with explanation and error handling.
+13. Infrastructure as Code: Terraform and/or CloudFormation/CDK, variables, outputs, plan/diff, deploy and destroy.
+14. End-to-end real-world project with business scenario, architecture, repository structure, tests and cleanup.
+15. Security: IAM, network, encryption, secrets, logging, threats and least-privilege examples.
+16. Monitoring and operations: CloudWatch metrics/logs/alarms, dashboards, SLO signals and runbooks.
+17. Troubleshooting: symptom → causes → diagnostic commands/logs → fix → verification; at least five scenarios.
+18. High availability, backup and disaster recovery; RPO/RTO where relevant.
+19. Cost and performance optimization, pricing dimensions, cost traps, quotas and trade-offs.
+20. Interview questions and explained answers at beginner, intermediate, advanced and scenario levels.
+21. Guided hands-on exercises, independent challenges, expected outcomes and cleanup.
+22. Production readiness checklist, glossary and official documentation references.
 
-## 4. Working principle
-Describe request lifecycle, control plane/data plane, availability and failure behaviour.
+## Quality gates
 
-## 5. Integrations
-List upstream/downstream services, protocols, identity requirements and limits.
-
-## 6. Console implementation
-Give numbered steps, prerequisites, Region assumptions, validation and cleanup.
-
-## 7. AWS CLI implementation
-Provide safe commands with placeholders, expected output and verification.
-
-## 8. Terraform implementation
-Show provider constraints, variables, resources, outputs, plan/apply and destroy. Explain state and sensitive values.
-
-## 9. Practical project
-Define a real scenario, architecture, success criteria and test cases.
-
-## 10. Security
-Cover IAM, network access, encryption, secrets, logging and least privilege.
-
-## 11. Monitoring
-Identify metrics, logs, alarms, dashboards and operational signals.
-
-## 12. Troubleshooting
-Give symptoms, likely causes, diagnostic commands and safe remediation.
-
-## 13. Interview preparation
-Include beginner, intermediate and advanced questions with concise answers.
-
-## 14. Hands-on exercises
-Provide tasks, hints, validation criteria and teardown.
-
-## Official references
-Link current AWS documentation, pricing and service quotas.
+- Explain acronyms on first use.
+- Keep commands internally consistent and executable after placeholders are supplied.
+- Label every placeholder. Never invent account IDs, credentials or live endpoints.
+- Include verification steps, not just resource-creation commands.
+- Mark destructive and billable operations; provide cleanup steps.
+- Explain limitations and compare similar services.
+- Write original AWS-specific material; do not copy text from the reference repository.
+- Verify current AWS documentation for pricing, quotas, Region support and console changes.
+- A chapter is complete only when all applicable sections are present and reviewed.
