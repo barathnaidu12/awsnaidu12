@@ -1,34 +1,37 @@
 # AWS Cloud & DevOps Master Learning Repository
 
-A practical, structured learning path for AWS Cloud, DevOps, SRE and platform engineering.
+A practical beginner-to-production learning path for AWS Cloud, DevOps, SRE and platform engineering.
 
 ## Start here
 1. Read [00-START-HERE/LEARNING-ROADMAP.md](00-START-HERE/LEARNING-ROADMAP.md).
-2. Work through the numbered service chapters.
-3. Use the [service chapter template](templates/SERVICE-CHAPTER-TEMPLATE.md) to extend a topic.
-4. Build the portfolio projects in [14-PROJECTS](14-PROJECTS/README.md).
+2. Follow chapters in numerical order.
+3. Use [templates/SERVICE-CHAPTER-TEMPLATE.md](templates/SERVICE-CHAPTER-TEMPLATE.md) to expand chapters.
+4. Build portfolio projects in [14-PROJECTS](14-PROJECTS/README.md).
 
-## Published learning areas
-- Cloud fundamentals, IAM, VPC and networking
-- EC2, Elastic Load Balancing, Auto Scaling, EBS, EFS and S3
-- RDS, DynamoDB, Lambda and API Gateway
-- ECS, ECR, EKS and Docker
-- Route 53, CloudFront and edge delivery
-- CloudWatch, CloudTrail concepts and Systems Manager
-- SQS, SNS, EventBridge, KMS, Secrets Manager and Parameter Store
-- CI/CD, Terraform, CloudFormation, security and cost management
-- Practical portfolio project blueprints
+## Topics published
+- Cloud fundamentals, AWS account safety, IAM and VPC networking
+- EC2, S3, Lambda and API Gateway
+- Elastic Load Balancing and Auto Scaling
+- EBS and EFS storage
+- RDS and DynamoDB databases
+- ECS and ECR containers
+- Route 53 and CloudFront
+- SQS, SNS and EventBridge messaging
+- Systems Manager, KMS and Secrets Manager
+- Cost management foundations
+- CloudWatch, Docker, Kubernetes/EKS, CI/CD, Terraform and security foundations
+- Portfolio project blueprints
 
-## How to learn each service
-Understand the use case, draw the architecture, implement in the console, repeat with AWS CLI, automate with IaC where appropriate, validate, test failure cases, review security and cost, then explain the design aloud.
+See [12-EXPANSION-ROADMAP.md](12-EXPANSION-ROADMAP.md) for the next releases.
 
-## Safety
-Use a dedicated learning account, enable MFA, apply least privilege, configure budget alerts, avoid exposing SSH/RDP publicly, never commit credentials, and delete billable lab resources after use. Verify current AWS documentation, prices, quotas and Region availability before production use.
+## Chapter approach
+Chapters combine plain-language explanations, analogies, architecture, console/CLI examples, IaC patterns where appropriate, security, monitoring, troubleshooting, interview preparation and hands-on exercises. Coverage is being expanded release by release; this is not an exhaustive encyclopedia of every AWS service.
 
-## Content status
-This is an evolving practical curriculum, not a complete encyclopedia of every AWS service. Some chapters are concise foundations and should be expanded with deeper guided labs, tested IaC examples and diagrams over time. See the [expansion catalog](00-START-HERE/EXPANSION-CATALOG.md).
+## Learn safely
+Use a dedicated learning account, enable MFA, apply least privilege, configure budget alerts, avoid exposing SSH/RDP to the world, never commit credentials, and delete billable lab resources after use. AWS prices, quotas, console labels and capabilities change; verify current details in official AWS documentation before production use.
 
 ## Reference style
 The teaching style is inspired by [LWM-APIGateway](https://github.com/Iam-mithran/LWM-APIGateway), with a broader Cloud and DevOps curriculum.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution standards.
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md).
