@@ -73,3 +73,37 @@ Build two VPCs connected by TGW with isolated route tables; document packet path
 Checklist: CIDR plan; route ownership; segmentation; AZ coverage; return path; endpoint policy; DNS plan; flow logs; encryption; cost estimate; failover test; teardown plan.
 
 Official docs: [Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/), [PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/), [VPN](https://docs.aws.amazon.com/vpn/latest/s2svpn/), [Direct Connect](https://docs.aws.amazon.com/directconnect/latest/UserGuide/).
+
+## 14. Packet-path troubleshooting worksheet
+
+For every failed connection, document source ENI/subnet, destination IP/port, expected path, return path and the layer at which traffic stops. Check in this order:
+
+1. DNS: resolve the destination from the actual client.
+2. Local host: route table, firewall and listening socket.
+3. Security groups: stateful allow rules on source/destination ENIs.
+4. NACLs: stateless inbound and outbound rules, including ephemeral return ports.
+5. VPC route table: longest-prefix match and correct next hop.
+6. TGW: attachment state, association, propagation/static route and blackhole state.
+7. Inspection appliance: forwarding, NAT, symmetry and firewall policy.
+8. Hybrid edge: VPN tunnel/BGP or Direct Connect virtual interface and advertised prefixes.
+9. MTU: test smaller payloads where TCP connects but larger transfers stall.
+
+Useful read-only commands:
+
+    aws ec2 describe-route-tables
+    aws ec2 describe-security-groups
+    aws ec2 describe-network-acls
+    aws ec2 describe-transit-gateway-attachments
+    aws ec2 describe-transit-gateway-route-tables
+    aws ec2 search-transit-gateway-routes --transit-gateway-route-table-id tgw-rtb-EXAMPLE --filters Name=state,Values=active
+    aws ec2 describe-vpn-connections
+
+Use Reachability Analyzer for supported configuration-path analysis and VPC Flow Logs for observed traffic. Neither replaces packet captures or application-level tests.
+
+## 15. Segmentation exercise: isolated production and development
+
+Design two VPC attachments and separate TGW route tables. Associate production attachment only with the production table and development only with the development table. Propagate only shared-services routes that are explicitly approved. Add VPC subnet routes to the TGW and confirm return routes. Test allowed shared-service access and intentionally denied production-to-development access. Record route-table associations, propagated routes, flow-log evidence and the exact test source/destination.
+
+## 16. Change and rollback plan
+
+Before a TGW route, VPN or endpoint change, export current route tables and record attachment IDs, BGP state, advertised prefixes, DNS rules and application probes. Define a maintenance window, owner, expected packet path and rollback command/change. Apply one logical change at a time; validate both forward and return traffic from representative subnets. Keep an out-of-band management path. For Direct Connect, document provider/carrier escalation and redundant circuit failover; a single dedicated circuit is not a resilient design.
