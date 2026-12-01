@@ -1,56 +1,99 @@
 # AWS Backup, Disaster Recovery and Multi-Region Architecture
 
-## Recovery fundamentals
-- RPO (Recovery Point Objective): maximum tolerable data loss measured in time.
-- RTO (Recovery Time Objective): target time to restore service.
-- Backup: recover data to a prior point.
-- High availability: keep service running through component failures.
-- Disaster recovery: restore service after a larger outage or loss of a Region/site.
+## 1. Learning objectives
+Define RPO/RTO, choose a DR strategy, build backup policies, protect recovery points, plan cross-account/Region copies, restore dependencies and run measurable recovery exercises.
 
-Backups do not automatically provide a working recovery environment. Test restoration, dependencies, credentials, DNS, capacity and application consistency.
+## 2. Recovery vocabulary
+- RPO: maximum tolerable data loss measured in time.
+- RTO: target time to restore service.
+- Backup: retained point-in-time recovery copy.
+- Replication: copies changes to another system/Region and may also copy corruption/deletion.
+- High availability: remain available through component failure.
+- Disaster recovery: restore service after a major outage/site/Region loss.
+A successful backup job does not prove an application can recover. Test identity, networking, secrets, DNS, quotas, capacity and data integrity.
 
-## AWS Backup
-AWS Backup centralizes backup plans, rules, vaults, lifecycle, copy actions and restore workflows for supported services. Vault Lock can provide retention controls and immutability subject to its configuration and governance.
+## 3. AWS Backup architecture
+AWS Backup centralizes backup plans, rules, selections, vaults, lifecycle, copy actions and restore workflows for supported services. A plan defines schedule/retention/copy; a selection chooses resources by ARN or tags; a vault stores recovery points. Consider vault access policies, KMS encryption and Vault Lock.
+Vault Lock can enforce retention/immutability. Understand governance vs compliance mode and lock behaviour before enabling; retention settings can prevent deletion until expiry.
 
-### Lab outline
-1. Identify critical resources and data owners.
-2. Define RPO/RTO per workload.
-3. Create a backup vault and backup plan with retention.
-4. Assign resources using tags or explicit selections.
-5. Configure cross-account or cross-Region copy where required.
-6. Monitor backup jobs and copy jobs.
-7. Restore into an isolated test environment and validate application data.
+## 4. Backup policy workflow
+1. Inventory data, owners and dependencies.
+2. Classify workload criticality and retention obligations.
+3. Set RPO/RTO per workload.
+4. Select supported resources and consistency requirements.
+5. Define frequency, retention and lifecycle.
+6. Copy critical recovery points to another account/Region.
+7. Protect vault and KMS administration.
+8. Alert on failed jobs and stale recovery points.
+9. Restore periodically and record measured recovery times.
 
-CLI:
-```bash
-aws backup list-backup-vaults
-aws backup list-backup-plans
-aws backup list-backup-jobs
-aws backup list-recovery-points-by-backup-vault --backup-vault-name "$VAULT"
-```
+## 5. Console lab
+In a sandbox account create a vault and backup plan with lab-appropriate schedule/retention. Assign a disposable resource using a tag, run backup and inspect the recovery point. Restore to an isolated test environment and validate data. Delete only disposable lab resources after reviewing retention/dependencies.
 
-## Disaster recovery strategies
-From lower to higher readiness/cost, common patterns include:
-1. Backup and restore.
-2. Pilot light: core data/services replicated; rest is provisioned during recovery.
-3. Warm standby: scaled-down but functional environment running.
-4. Multi-site active/active: workloads serve traffic in multiple locations.
+## 6. CLI examples
+    aws backup list-backup-vaults
+    aws backup list-backup-plans
+    aws backup list-backup-jobs
+    aws backup list-recovery-points-by-backup-vault --backup-vault-name VAULT_NAME
+    aws backup describe-backup-job --backup-job-id JOB_ID
+    aws backup list-restore-jobs
+Use the correct account/Region and IDs returned by earlier commands.
 
-Choose using business impact, RPO/RTO, complexity, cost and data consistency requirements.
+## 7. Terraform starter
+    resource "aws_backup_vault" "critical" {
+      name = "critical-workload-vault"
+    }
+    resource "aws_backup_plan" "daily" {
+      name = "daily-protected-workloads"
+      rule {
+        rule_name         = "daily"
+        target_vault_name = aws_backup_vault.critical.name
+        schedule          = "cron(0 2 * * ? *)"
+        lifecycle {
+          delete_after = 35
+        }
+      }
+    }
+A complete design also needs an IAM role trusted by AWS Backup, resource selection, KMS decisions, copy actions, vault policy, notifications and restore permissions. Validate service/resource support and provider version.
 
-## Multi-Region architecture
-Consider data replication, service availability by Region, encryption keys, secrets, container images/artifacts, networking, quotas, DNS failover, global traffic management, observability and deployment consistency. Not all AWS services or features behave identically across Regions. Some resources are regional; others are global or have global control planes.
+## 8. DR strategies
+1. Backup and restore: low standby cost; slower recovery while infrastructure is created.
+2. Pilot light: core data/services are replicated or pre-created; remaining compute is provisioned during recovery.
+3. Warm standby: reduced-capacity but functional environment runs in recovery Region.
+4. Multi-site active/active: multiple sites serve traffic; highest cost/complexity, especially data consistency.
+Choose based on business impact, RPO/RTO, data replication semantics, operational maturity and budget.
 
-## Recovery exercise
-1. Document dependencies and recovery sequence.
-2. Create a backup and copy it to a recovery Region/account.
-3. Restore a non-production copy.
-4. Validate data integrity, application health and access controls.
-5. Measure actual RPO/RTO and compare to targets.
-6. Record gaps, owners and remediation actions.
+## 9. Multi-Region architecture
+    Primary Region                    Recovery Region
+    application / VPC                 scaled application / VPC
+    database primary  ─ replication → replica / restored DB
+    S3 / artifacts     ─ replication → S3 / artifacts
+    backup vault       ─ copy        → backup vault
+    DNS / health checks ─ failover plan → recovery endpoint
+Inventory AMIs/images, ECR images, IaC, secrets, KMS keys, certificates, IAM roles, DNS, network, quotas, service endpoints, monitoring and third-party integrations. Services differ in regional/global scope and replication behaviour; validate each dependency.
 
-## Security and monitoring
-Use separate backup accounts where appropriate, protect vault policies, restrict deletion, encrypt copies, alert on missed/failed jobs and test break-glass access. Monitor job status, recovery point age, copy completion, restore duration and application-level validation.
+## 10. Failover and failback
+Define who declares disaster, how writes are stopped/fenced, how data is promoted/restored, how compute is deployed, how integrity is checked and traffic is shifted. Prevent split-brain writes. Failback requires controlled data reconciliation and traffic transition; it is not merely reversing DNS.
 
-## Interview checkpoints
-Explain RPO vs RTO, backup vs replication, Multi-AZ vs Multi-Region, pilot light vs warm standby, cross-account backup, immutable backups, DNS failover limitations, consistency and why restore testing is essential.
+## 11. Security and monitoring
+Use separate backup accounts where appropriate, cross-account vault policies, least-privilege roles, MFA-protected administration, KMS key protection and immutable retention. Monitor job success/failure, copy completion, recovery point age, restore duration, restore validation and coverage. Alert when recovery points exceed workload RPO.
+
+## 12. Troubleshooting
+- Backup job fails: inspect resource support, service role, KMS grants, resource state and quota.
+- Copy fails: validate destination account/Region, vault policy, key permissions and supported copy path.
+- Restore denied: check restore role, resource permissions and KMS key policy.
+- Restored DB fails: verify engine/version, subnet, security groups, parameters and storage.
+- App fails after restore: check secrets, DNS, IAM, certificates, endpoints and dependency order.
+- RPO missed: inspect schedule, job duration, replication lag and copy completion.
+- Vault Lock prevents deletion: verify intended retention/mode and use documented governance.
+- Failover creates conflicts: stop writes, fence old primary and follow reconciliation plan.
+
+## 13. Cost and interview questions
+Costs may include backup storage, lifecycle tiers, cross-Region/account copies, restores, KMS, transfer and standby compute. Retain only required recovery points while meeting compliance.
+Interview: RPO vs RTO; backup vs replication; Multi-AZ vs Multi-Region; pilot light vs warm standby; immutable backup; split brain; why separate backup account; why restore testing matters.
+
+## 14. Exercises and production checklist
+Create a backup plan; copy a recovery point cross-Region/account; restore a test workload; measure RPO/RTO; simulate DNS cutover in non-production; document failback.
+Checklist: asset inventory; workload RPO/RTO; coverage; cross-account copy; key recovery; immutable retention; restore test; application validation; DNS plan; fencing; failback; owner/communications; cost review.
+
+Official docs: [AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/), [DR on AWS](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/), [Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html).
