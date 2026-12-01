@@ -60,3 +60,8 @@ The teaching approach is inspired by [LWM-APIGateway](https://github.com/Iam-mit
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Portfolio project guides
+
+Seven hands-on project specifications are available in [14-PROJECTS](14-PROJECTS/README.md), covering highly available architecture, serverless, ECS, EKS, multi-account governance, backup/DR and FinOps. Their documentation is authored; deployments and runtime verification remain pending until sandbox evidence is recorded.
