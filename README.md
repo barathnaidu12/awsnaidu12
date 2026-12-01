@@ -22,7 +22,7 @@ A practical beginner-to-production learning path for AWS Cloud, DevOps, SRE and 
 - CloudWatch, Docker, Kubernetes/EKS, CI/CD, Terraform and security foundations
 - Portfolio project blueprints
 
-See [12-EXPANSION-ROADMAP.md](12-EXPANSION-ROADMAP.md) for the next releases.
+Prepare with the [AWS Cloud & DevOps Interview Questions and Answers](13-INTERVIEW-PREPARATION/AWS-CLOUD-DEVOPS-INTERVIEW-QA.md) bank, covering fundamentals, AWS services, DevOps tools and real-world troubleshooting scenarios.\n\nSee [12-EXPANSION-ROADMAP.md](12-EXPANSION-ROADMAP.md) for the next releases.
 
 ## Chapter approach
 Chapters combine plain-language explanations, analogies, architecture, console/CLI examples, IaC patterns where appropriate, security, monitoring, troubleshooting, interview preparation and hands-on exercises. Coverage is being expanded release by release; this is not an exhaustive encyclopedia of every AWS service.
