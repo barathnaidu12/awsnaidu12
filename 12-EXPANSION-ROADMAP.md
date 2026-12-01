@@ -33,3 +33,28 @@ Every chapter should include plain-language concepts, architecture, safe console
 
 ## Completion policy
 A chapter is marked expanded when substantive learning content exists. It is not considered production-verified until examples are tested in a sandbox, links and commands are checked, and cleanup is confirmed. Portfolio projects remain incomplete until deployed, tested and documented with evidence.
+
+
+## Release 4 status update — project guides authored
+
+All seven project build guides have been added under 14-PROJECTS. The checkboxes above intentionally remain incomplete: authoring a build guide is not deployment, testing or production verification.
+
+Suggested verification sequence:
+1. Start with the three-tier project in a disposable account; validate networking and IAM before deploying billable resources.
+2. Run the serverless and ECS projects next; capture duplicate/retry and rollback tests.
+3. Build the EKS platform only after estimating cluster, node, load-balancer and NAT costs.
+4. Perform landing-zone work only in a dedicated disposable organization.
+5. Run the backup/DR restore and FinOps before/after measurement with timestamped evidence.
+6. Add evidence links and mark a project complete only after teardown and bill review.
+
+## Verification ledger
+
+| Area | Documentation status | Runtime verification |
+|---|---|---|
+| EBS/EFS | Expanded with device discovery, UUID mount, restore validation and EFS diagnostics | Not yet executed in sandbox |
+| Organizations/Control Tower | Expanded with SCP lifecycle, governance evidence and drift runbook | Not yet executed in disposable organization |
+| Advanced networking | Expanded with packet-path worksheet, segmentation and rollback planning | Not yet executed in sandbox |
+| Seven portfolio projects | Build guides authored | Deployments/tests/evidence still pending |
+| CLI/Terraform | Examples documented and validation commands included | No claim of end-to-end command execution |
+| Diagrams/links/security/cleanup | Review guidance included | Requires systematic link and implementation audit |
+
