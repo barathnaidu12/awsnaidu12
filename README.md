@@ -5,7 +5,7 @@ A practical beginner-to-production learning path for AWS Cloud, DevOps, SRE and 
 ## Start here
 1. Read [00-START-HERE/LEARNING-ROADMAP.md](00-START-HERE/LEARNING-ROADMAP.md).
 2. Follow chapters in numerical order.
-3. Use [templates/SERVICE-CHAPTER-TEMPLATE.md](templates/SERVICE-CHAPTER-TEMPLATE.md) to expand chapters.
+3. Every service chapter follows [the detailed chapter standard](templates/SERVICE-CHAPTER-TEMPLATE.md), modeled on the beginner-friendly teaching approach of [LWM-APIGateway](https://github.com/Iam-mithran/LWM-APIGateway).
 4. Build portfolio projects in [14-PROJECTS](14-PROJECTS/README.md).
 
 ## Topics published
@@ -32,7 +32,8 @@ Prepare with the [AWS Cloud & DevOps Interview Questions and Answers](13-INTERVI
 - [CI/CD and GitHub Actions OIDC](19-CICD-GITHUB-OIDC/README.md)
 - [AWS Backup, disaster recovery and multi-Region](20-BACKUP-DR-MULTIREGION/README.md)
 
-## Chapter approach
+## Documentation quality status
+Earlier service pages were starter notes, not complete tutorials. They are being expanded service by service. The first expanded chapter is API Gateway; the remaining service chapters must meet the same standard before being marked complete.\n\n## Chapter approach
 Chapters combine plain-language explanations, analogies, architecture, console/CLI examples, IaC patterns where appropriate, security, monitoring, troubleshooting, interview preparation and hands-on exercises. Coverage is being expanded release by release; this is not an exhaustive encyclopedia of every AWS service.
 
 ## Learn safely
