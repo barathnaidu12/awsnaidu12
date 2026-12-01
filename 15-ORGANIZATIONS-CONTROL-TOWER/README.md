@@ -101,3 +101,33 @@ Draw an OU hierarchy; create a sandbox OU; attach/test/remove a non-destructive 
 Checklist: secure management account; MFA/root controls; delegated admin; log archive; organization trail; Config aggregation; OU ownership; tested SCPs; budgets; break-glass test; lifecycle process; drift response.
 
 Official docs: [Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/), [Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/), [SCP syntax](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.html).
+
+## 15. Practical multi-account governance lab: policy lifecycle
+
+Use a disposable AWS Organization/member account. Do not perform this exercise in an employer or production organization.
+
+1. Record the management account ID, target OU ID and target account ID; confirm the CLI identity with aws sts get-caller-identity.
+2. Inspect inherited policies with list-policies-for-target at the root, OU and account levels.
+3. Create a narrowly scoped test SCP that denies one harmless, test-only action in the sandbox account. Do not use a broad region deny or an allow-list for a first exercise.
+4. Attach it to the Sandbox OU, assume a role in the member account and confirm the expected denial.
+5. Confirm that the policy did not grant any permissions; remove the SCP and retest the IAM-permitted action.
+6. Save policy JSON, attachment target, test identity, timestamp and observed result as sanitized evidence.
+
+Example read-only inventory:
+
+    aws sts get-caller-identity
+    aws organizations describe-organization
+    aws organizations list-roots
+    aws organizations list-accounts
+    aws organizations list-policies --filter SERVICE_CONTROL_POLICY
+    aws organizations list-policies-for-target --target-id ou-EXAMPLE-ID --filter SERVICE_CONTROL_POLICY
+
+Before changing an attachment, retrieve the exact policy and target IDs. SCP changes can cause broad outages; maintain a tested management-account recovery path and understand that SCPs do not restrict principals in the management account in the same way as member accounts.
+
+### Control Tower operational runbook
+
+For drift or enrollment issues, capture the affected account, OU, landing-zone version, home Region, control identifier, recent account/configuration changes and relevant CloudTrail events. Check the Control Tower console's landing-zone and control status, AWS Config recorder/delivery channel state, required roles and service-linked roles. Correct drift through the owning Control Tower workflow where possible rather than making repeated manual edits to governed resources.
+
+### Governance design exercise
+
+Create a responsibility matrix for management, security/audit, network/shared-services, production and sandbox accounts. For each account specify owner, purpose, data classification, allowed Regions, baseline controls, budget, log destination, delegated services, break-glass procedure and decommission approval. A landing zone is not complete until onboarding, offboarding, incident access and log-retention processes are tested.
