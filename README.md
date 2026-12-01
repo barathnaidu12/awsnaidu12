@@ -2,36 +2,36 @@
 
 A practical beginner-to-production learning path for AWS Cloud, DevOps, SRE and platform engineering.
 
-## Download the complete starter materials
+## Start here
 
-The repository includes a ZIP archive containing the chapter folders, hands-on labs, learning roadmap, project ideas, and reusable chapter template.
+1. Read [00-START-HERE/LEARNING-ROADMAP.md](00-START-HERE/LEARNING-ROADMAP.md).
+2. Follow the chapters in numerical order.
+3. Use the [service chapter template](templates/SERVICE-CHAPTER-TEMPLATE.md) to expand the curriculum.
+4. Build and document the portfolio projects in [14-PROJECTS](14-PROJECTS/README.md).
 
-1. Download [aws-cloud-devops-master.zip](./aws-cloud-devops-master.zip) using the **Download raw file** option.
-2. Extract it locally.
-3. Start with [00-START-HERE/LEARNING-ROADMAP.md](00-START-HERE/LEARNING-ROADMAP.md).
-
-## Topics covered
+## Topics currently published
 
 - Cloud fundamentals and AWS account safety
-- IAM, VPC networking, EC2 and S3
-- AWS Lambda and API Gateway
+- IAM and VPC networking
+- EC2 and S3
+- Lambda and API Gateway
 - CloudWatch monitoring and observability
 - Docker and Kubernetes on EKS
 - CI/CD and Terraform
-- Cloud security fundamentals
-- End-to-end portfolio projects
+- AWS security foundations
+- Portfolio project blueprints
 
-## Chapter format
+## Chapter approach
 
-Chapters use plain-language explanations, analogies, architecture diagrams, step-by-step console walkthroughs, AWS CLI and Terraform examples where appropriate, security and monitoring guidance, troubleshooting, interview questions, and practical exercises.
+Chapters combine plain-language explanations, analogies, architecture, console/CLI examples, IaC patterns where appropriate, security, monitoring, troubleshooting, interview preparation and hands-on exercises. Some advanced service chapters are still planned; see the [expansion catalog](00-START-HERE/EXPANSION-CATALOG.md).
 
 ## Learning safely
 
-Use a dedicated learning account, enable MFA, apply least privilege, configure budget alerts, avoid exposing SSH/RDP to the world, never commit credentials, and delete billable lab resources after use. AWS prices, quotas, console labels, and service capabilities change; verify current details in official AWS documentation before production use.
+Use a dedicated learning account, enable MFA, apply least privilege, configure budget alerts, avoid exposing SSH/RDP to the world, never commit credentials, and delete billable lab resources after use. AWS prices, quotas, console labels and service capabilities change; verify current details in official AWS documentation before production use.
 
 ## Content status
 
-This is **Release 1 (starter curriculum)**, not a complete encyclopedia of every AWS service. The expansion catalog identifies additional services and topics to add in later releases.
+This is **Release 1 (starter curriculum)**, not a complete encyclopedia of every AWS service. Additional services and deeper implementation labs will be added in later releases.
 
 ## Reference style
 
