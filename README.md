@@ -33,7 +33,7 @@ Prepare with the [AWS Cloud & DevOps Interview Questions and Answers](13-INTERVI
 - [AWS Backup, disaster recovery and multi-Region](20-BACKUP-DR-MULTIREGION/README.md)
 
 ## Documentation quality status
-Earlier service pages were starter notes, not complete tutorials. They are being expanded service by service. The first expanded chapter is API Gateway; the remaining service chapters must meet the same standard before being marked complete.\n\n## Chapter approach
+Earlier service pages were starter notes, not complete tutorials. They are being expanded service by service. The first expanded chapters are IAM, VPC Networking and API Gateway. EC2, S3 and all remaining service chapters are queued for the same standard; they are not marked complete until expanded and reviewed.\n\n## Chapter approach
 Chapters combine plain-language explanations, analogies, architecture, console/CLI examples, IaC patterns where appropriate, security, monitoring, troubleshooting, interview preparation and hands-on exercises. Coverage is being expanded release by release; this is not an exhaustive encyclopedia of every AWS service.
 
 ## Learn safely
