@@ -84,3 +84,44 @@ Interview: block/file/object; EBS AZ scope; snapshot vs AMI; gp3 vs io2; EFS mou
 Exercises: encrypted EBS disk with UUID mount; snapshot/restore; shared EFS mounted from two instances; least-privilege security group; performance alarm.
 
 Official docs: [EBS](https://docs.aws.amazon.com/ebs/latest/userguide/), [EFS](https://docs.aws.amazon.com/efs/latest/ug/), [EBS pricing](https://aws.amazon.com/ebs/pricing/), [EFS pricing](https://aws.amazon.com/efs/pricing/).
+
+## 12. Deeper EBS operational lab: safe discovery and UUID persistence
+
+Run these commands before making changes; device names are examples, not guarantees.
+
+    lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS,SERIAL
+    sudo blkid
+    findmnt
+    sudo dmesg --level=err,warn | tail -50
+
+Only format a device after matching its size and attachment to the intended volume and confirming it contains no required data. For a new disposable device:
+
+    sudo mkfs.xfs /dev/nvme1n1
+    sudo mkdir -p /data
+    sudo mount /dev/nvme1n1 /data
+    sudo blkid /dev/nvme1n1
+
+Add the returned UUID to /etc/fstab using the xfs filesystem type and appropriate options, then validate with sudo mount -a and findmnt /data. Keep a recovery console/session open before editing fstab. Never copy an example UUID into a real host.
+
+### Snapshot restore validation
+
+Record the source volume ID, AZ, filesystem, application consistency method, snapshot ID and restore timestamp. Create a new volume from the snapshot in the destination instance's AZ, attach it, inspect with lsblk and mount read-only first when validating unknown data. Compare expected files/checksums and run application-level recovery checks. A successful snapshot state is not proof that an application can recover.
+
+### EFS client diagnostics
+
+    getent hosts fs-XXXXXXXX.efs.REGION.amazonaws.com
+    nc -vz fs-XXXXXXXX.efs.REGION.amazonaws.com 2049
+    mount | grep efs
+    df -hT
+    nfsstat -m
+
+Check DNS resolution, mount-target AZ/subnet, route reachability and security-group ingress from the client security group. Avoid opening NFS to 0.0.0.0/0. For production, use the AWS EFS mount helper with TLS and consider IAM authorization/access points where appropriate.
+
+### Terraform validation gate
+
+    terraform fmt -check -recursive
+    terraform init -backend=false
+    terraform validate
+    terraform plan
+
+These checks validate configuration syntax and provider planning; they do not prove live performance, data durability or restore correctness. Use a dedicated sandbox and review the plan before applying.
