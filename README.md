@@ -10,7 +10,7 @@ A practical beginner-to-production learning path for AWS Cloud, DevOps, SRE and 
 
 ## Expanded chapters
 
-The following chapters have been expanded with service-specific explanations, architecture, practical steps, CLI/SDK or IaC examples, security, monitoring, troubleshooting, interview questions and exercises. They are expanded learning guides, not a guarantee that every optional feature or AWS service is documented exhaustively.
+These chapters have substantial practical guides with concepts, architecture, labs, CLI/IaC examples, security, operations, troubleshooting and interview preparation. They are learning chapters, not exhaustive documentation of every AWS feature.
 
 - [IAM](02-IAM/README.md)
 - [VPC Networking](03-VPC-NETWORKING/README.md)
@@ -22,24 +22,32 @@ The following chapters have been expanded with service-specific explanations, ar
 - [API Gateway](07-API-GATEWAY/README.md)
 - [RDS and DynamoDB overview](07-RDS-DYNAMODB/README.md)
 - [ECS and ECR](08-ECS-ECR/README.md)
-- [CloudWatch, CloudTrail and X-Ray observability](08-MONITORING/README.md)
+- [CloudWatch, CloudTrail and X-Ray](08-MONITORING/README.md)
 - [Route 53 and CloudFront](09-ROUTE53-CLOUDFRONT/README.md)
 - [Kubernetes and EKS](10-KUBERNETES-EKS/README.md)
-- [Systems Manager, KMS and Secrets](11-SSM-KMS-SECRETS-COST/README.md)
+- [Systems Manager, KMS and Secrets Manager](11-SSM-KMS-SECRETS-COST/README.md)
 - [Terraform on AWS](12-TERRAFORM/README.md)
 - [AWS Security Foundations](13-SECURITY/README.md)
+- [Organizations and Control Tower](15-ORGANIZATIONS-CONTROL-TOWER/README.md)
+- [Advanced VPC, Transit Gateway and PrivateLink](16-ADVANCED-VPC-TRANSIT-PRIVATE-LINK/README.md)
+- [GuardDuty, Security Hub, Inspector, WAF, Shield and Config](17-AWS-SECURITY-SERVICES/README.md)
+- [CloudFormation and AWS CDK](18-CLOUDFORMATION-CDK/README.md)
+- [CI/CD and GitHub Actions OIDC](19-CICD-GITHUB-OIDC/README.md)
+- [Backup, disaster recovery and multi-Region](20-BACKUP-DR-MULTIREGION/README.md)
+- [Cost Management and FinOps](21-COST-MANAGEMENT/README.md)
 - [DynamoDB deep dive](18-DYNAMODB-NOSQL/README.md)
 - [SQS, SNS and EventBridge](22-MESSAGING-EVENTS/README.md)
+- [Well-Architected Framework and architecture reviews](23-WELL-ARCHITECTED/README.md)
 
-## Remaining curriculum
+## Remaining work
 
-Other repository chapters are still being expanded and reviewed. Planned coverage includes deeper AWS security services (GuardDuty, Inspector, Security Hub, Config, Macie, WAF and Shield), Organizations/Control Tower, advanced VPC/TGW/PrivateLink, CloudFormation/CDK, CI/CD with GitHub OIDC, backup/DR, cost management, deeper service-specific labs and production projects.
+The curriculum still needs a quality pass and deeper practical portfolio projects. Existing chapters may need additional labs, verified command output, diagrams, CI examples and service-specific production scenarios. This repository aims to cover the most useful AWS Cloud and DevOps services; it does not claim to document every AWS service.
 
-See [12-EXPANSION-ROADMAP.md](12-EXPANSION-ROADMAP.md) for the release plan. This repository aims to teach the most useful AWS Cloud and DevOps services; it is not a claim to document every AWS service.
+See [12-EXPANSION-ROADMAP.md](12-EXPANSION-ROADMAP.md) for the release plan.
 
 ## Interview preparation
 
-Use the [AWS Cloud & DevOps Interview Questions and Answers](13-INTERVIEW-PREPARATION/AWS-CLOUD-DEVOPS-INTERVIEW-QA.md) bank alongside the service chapters.
+Use the [AWS Cloud & DevOps Interview Questions and Answers](13-INTERVIEW-PREPARATION/AWS-CLOUD-DEVOPS-INTERVIEW-QA.md) bank alongside service chapters.
 
 ## Learn safely
 
@@ -47,7 +55,7 @@ Use a dedicated learning account, enable MFA, apply least privilege, configure b
 
 ## Reference style
 
-The teaching approach is inspired by [LWM-APIGateway](https://github.com/Iam-mithran/LWM-APIGateway), with service-specific content for a broader AWS Cloud and DevOps curriculum.
+The teaching approach is inspired by [LWM-APIGateway](https://github.com/Iam-mithran/LWM-APIGateway), with original service-specific content for a broader AWS Cloud and DevOps curriculum.
 
 ## Contributing
 
