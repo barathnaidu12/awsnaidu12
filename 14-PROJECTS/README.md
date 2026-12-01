@@ -27,3 +27,18 @@ CloudWatch dashboards/alarms, CloudTrail investigation, SNS notification and a d
 - Logs, metrics and alerts tested.
 - Failure scenario demonstrated.
 - Cost estimate and resource cleanup verified.
+
+
+## Detailed build guides
+
+The following seven project specifications are now available. They are implementation guides, not claims that resources have been deployed or tested in an AWS account.
+
+1. [Highly available three-tier application](01-three-tier-ha/README.md) — ALB, multi-AZ private compute, RDS, monitoring and recovery.
+2. [Serverless order processing](02-serverless-orders/README.md) — API Gateway, Lambda, DynamoDB, SQS, DLQ and idempotency.
+3. [ECS containerized microservices](03-ecs-microservices/README.md) — ECR, ECS Fargate, ALB, autoscaling and rollback.
+4. [EKS platform](04-eks-platform/README.md) — workload identity, GitOps, observability and controlled upgrades.
+5. [Multi-account landing zone](05-multi-account-landing-zone/README.md) — Organizations, centralized audit, delegated security and guardrails.
+6. [Backup and DR exercise](06-backup-dr-exercise/README.md) — AWS Backup, isolated restore, measured RPO/RTO.
+7. [FinOps before/after report](07-finops-before-after/README.md) — billing baseline, optimization experiments and measured outcomes.
+
+For each project, create a separate evidence folder or sanitized report containing tool versions, architecture, plan/apply logs, validation output, failure tests, cost notes and teardown confirmation. Never commit credentials, kubeconfigs, private keys, customer data or unredacted account details.
